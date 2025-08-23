@@ -2,6 +2,7 @@ import express from 'express';
 import connectDatabase from './config/database.js';
 import dotenv from 'dotenv';
 import itemRoutes from './routes/itemRoutes.js'
+import userRoutes from './routes/userRoutes.js'
 
 dotenv.config();
 
@@ -12,7 +13,11 @@ app.use(express.json());
 // connect to db
 connectDatabase();
 
+// products routes
 app.use('/cart', itemRoutes);
+
+// user routes
+app.use('/api', userRoutes);
 
 app.get('/', async (req, res) => {
     try {
